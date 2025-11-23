@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kalkulator Odsadzek</title>
+<style>
+    body {
+        background: #ffffff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .calc-container {
+        background: #f2f2f2;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        width: 340px;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333333;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .label {
+        flex: 1;
+        background: #d0d0d0;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        margin-right: 10px;
+        color: #222;
+    }
+
+    .input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #ccc;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .result-box {
+        background: #dff5d8;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: #4caf50;
+        color: #fff;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .button:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<div class="calc-container">
+    <div class="title">Kalkulator Odsadzek</div>
+
+    <div class="row">
+        <div class="label">Odsadzka (mm)</div>
+        <input id="offset" class="input" type="number" placeholder="np. 100">
+    </div>
+
+    <div class="row">
+        <div class="label">Kąt (°)</div>
+        <input id="angle" class="input" type="number" placeholder="np. 45">
+    </div>
+
+    <button class="button" onclick="calculate()">OBLICZ</button>
+
+    <div id="result" class="result-box">
+        Skrócenie: — mm
+    </div>
+</div>
+
+<script>
+function calculate() {
+    let O = parseFloat(document.getElementById("offset").value);
+    let angle = parseFloat(document.getElementById("angle").value);
+
+    if (isNaN(O) || isNaN(angle) || angle <= 0 || angle >= 90) {
+        document.getElementById("result").innerHTML = "Błędne dane!";
+        return;
+    }
+
+    let rad = angle * Math.PI / 180;
+    let delta = O * (1 - Math.cos(rad)) / Math.sin(rad);
+
+    document.getElementById("result").innerHTML =
+        "Skrócenie: " + delta.toFixed(2) + " mm";
+}
+
+// Rejestracja Service Workera
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+  .then(() => console.log('Service Worker zarejestrowany'))
+  .catch(err => console.log('Błąd SW:', err));
+}
+</script>
+
+</body>
+</html>
